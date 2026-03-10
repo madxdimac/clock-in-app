@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock-In App</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="landing">
+    <h1>Clock-In App</h1>
+    <p>Employee shift tracking — select your role to continue</p>
+    <div class="role-buttons">
+      <a href="/manager-login.html" class="btn btn-primary" style="font-size:1rem;padding:14px 36px;">Manager</a>
+      <a href="/employee-login.html" class="btn btn-outline" style="font-size:1rem;padding:14px 36px;">Employee</a>
+    </div>
+  </div>
+  <script>
+    // Redirect if already authenticated
+    fetch('/api/auth/session', { credentials: 'same-origin' })
+      .then(r => r.json())
+      .then(data => {
+        if (data.authenticated) {
+          window.location.href = data.role === 'manager'
+            ? '/manager/dashboard.html'
+            : '/employee/dashboard.html';
+        }
+      }).catch(() => {});
+  </script>
+</body>
+</html>
