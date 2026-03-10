@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employees</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <span class="brand">Clock-In App</span>
+    <a href="/manager/dashboard.html">Dashboard</a>
+    <a href="/manager/shift-log.html">Shift Log</a>
+    <a href="/manager/employees.html" class="active">Employees</a>
+    <a href="/manager/schedules.html">Schedules</a>
+    <button class="btn btn-secondary btn-sm logout-btn" id="logout-btn">Logout</button>
+  </nav>
+  <div class="container">
+    <div class="page-header">
+      <h1>Employees</h1>
+      <button class="btn btn-primary btn-sm" id="add-btn">+ Add Employee</button>
+    </div>
+    <div class="alert alert-error" id="error-msg"></div>
+    <div class="alert alert-success" id="success-msg"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="emp-body">
+            <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="emp-modal">
+    <div class="modal">
+      <h2 id="modal-title">Add Employee</h2>
+      <div class="alert alert-error" id="modal-error"></div>
+      <div class="form-group" id="id-field">
+        <label>Employee ID</label>
+        <input type="text" id="modal-id" placeholder="e.g. EMP001">
+      </div>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="modal-name" placeholder="Full name">
+      </div>
+      <div class="form-group" id="pin-field">
+        <label>PIN (4+ digits)</label>
+        <input type="password" id="modal-pin" placeholder="4-digit PIN" inputmode="numeric">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset PIN Modal -->
+  <div class="modal-overlay" id="pin-modal">
+    <div class="modal">
+      <h2>Reset PIN</h2>
+      <div class="alert alert-error" id="pin-modal-error"></div>
+      <p id="pin-modal-name" style="margin-bottom:16px;color:var(--text-muted)"></p>
+      <div class="form-group">
+        <label>New PIN</label>
+        <input type="password" id="new-pin" placeholder="4-digit PIN" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label>Confirm PIN</label>
+        <input type="password" id="confirm-pin" placeholder="Confirm PIN" inputmode="numeric">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="pin-cancel">Cancel</button>
+        <button class="btn btn-primary" id="pin-save">Reset PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/employees.js"></script>
+</body>
+</html>
