@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <span class="brand">Clock-In App</span>
+    <span id="emp-name" style="color:var(--text-muted);font-size:0.9rem"></span>
+    <button class="btn btn-secondary btn-sm logout-btn" id="logout-btn">Logout</button>
+  </nav>
+  <div class="container">
+    <div class="alert alert-error" id="error-msg"></div>
+
+    <div id="today-schedule"></div>
+
+    <div class="card">
+      <div class="clock-widget">
+        <div class="clock-status" id="clock-status">Loading…</div>
+        <div class="elapsed" id="elapsed" style="display:none">00:00:00</div>
+        <div class="clock-since" id="clock-since"></div>
+        <button class="btn btn-primary" id="clock-btn" style="font-size:1rem;padding:12px 36px;display:none">
+          Clock In
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>My Shift History</h2>
+      <div class="table-wrap">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Clock In</th>
+              <th>Clock Out</th>
+              <th>Duration</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/employee-dashboard.js"></script>
+</body>
+</html>
