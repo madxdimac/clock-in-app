@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Log</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <span class="brand">Clock-In App</span>
+    <a href="/manager/dashboard.html">Dashboard</a>
+    <a href="/manager/shift-log.html" class="active">Shift Log</a>
+    <a href="/manager/employees.html">Employees</a>
+    <a href="/manager/schedules.html">Schedules</a>
+    <button class="btn btn-secondary btn-sm logout-btn" id="logout-btn">Logout</button>
+  </nav>
+  <div class="container">
+    <div class="page-header">
+      <h1>Shift Log</h1>
+      <button class="btn btn-primary btn-sm" id="add-btn">+ Add Shift</button>
+    </div>
+    <div class="alert alert-error" id="error-msg"></div>
+
+    <div class="card" style="padding-bottom:12px">
+      <div class="filters">
+        <div class="form-group">
+          <label>Employee</label>
+          <select id="filter-emp"><option value="">All Employees</option></select>
+        </div>
+        <div class="form-group">
+          <label>From</label>
+          <input type="date" id="filter-from">
+        </div>
+        <div class="form-group">
+          <label>To</label>
+          <input type="date" id="filter-to">
+        </div>
+        <button class="btn btn-secondary btn-sm" id="filter-btn" style="align-self:flex-end">Filter</button>
+        <button class="btn btn-secondary btn-sm" id="clear-btn" style="align-self:flex-end">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>ID</th>
+              <th>Clock In</th>
+              <th>Clock Out</th>
+              <th>Duration</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="shifts-body">
+            <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit/Add Modal -->
+  <div class="modal-overlay" id="shift-modal">
+    <div class="modal">
+      <h2 id="modal-title">Add Shift</h2>
+      <div class="alert alert-error" id="modal-error"></div>
+      <div class="form-group" id="emp-field">
+        <label>Employee</label>
+        <select id="modal-emp"></select>
+      </div>
+      <div class="form-group">
+        <label>Clock In</label>
+        <input type="datetime-local" id="modal-clock-in" required>
+      </div>
+      <div class="form-group">
+        <label>Clock Out</label>
+        <input type="datetime-local" id="modal-clock-out">
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="modal-notes" rows="2"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shift-log.js"></script>
+</body>
+</html>
