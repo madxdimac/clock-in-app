@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedules</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <span class="brand">Clock-In App</span>
+    <a href="/manager/dashboard.html">Dashboard</a>
+    <a href="/manager/shift-log.html">Shift Log</a>
+    <a href="/manager/employees.html">Employees</a>
+    <a href="/manager/schedules.html" class="active">Schedules</a>
+    <button class="btn btn-secondary btn-sm logout-btn" id="logout-btn">Logout</button>
+  </nav>
+  <div class="container">
+    <div class="page-header">
+      <h1>Schedules</h1>
+      <button class="btn btn-primary btn-sm" id="add-btn">+ Add Schedule</button>
+    </div>
+    <div class="alert alert-error" id="error-msg"></div>
+
+    <div class="card" style="padding-bottom:12px">
+      <div class="filters">
+        <div class="form-group">
+          <label>Employee</label>
+          <select id="filter-emp"><option value="">All Employees</option></select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="filter-date">
+        </div>
+        <button class="btn btn-secondary btn-sm" id="filter-btn" style="align-self:flex-end">Filter</button>
+        <button class="btn btn-secondary btn-sm" id="clear-btn" style="align-self:flex-end">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Hours</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sched-body">
+            <tr><td colspan="8" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="sched-modal">
+    <div class="modal">
+      <h2 id="modal-title">Add Schedule</h2>
+      <div class="alert alert-error" id="modal-error"></div>
+      <div class="form-group" id="emp-field">
+        <label>Employee</label>
+        <select id="modal-emp"></select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="modal-date" required>
+      </div>
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" id="modal-start" required>
+      </div>
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" id="modal-end" required>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="modal-notes" rows="2"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/schedules.js"></script>
+</body>
+</html>
